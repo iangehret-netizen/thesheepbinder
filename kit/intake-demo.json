@@ -13,10 +13,14 @@
     "messagingSenderId": "597025543463",
     "appId": "1:597025543463:web:a8d5843ef8a6f3d9144502"
   },
-  "years": ["2026", "2027", "All Time"],
+  "years": [
+    "2026",
+    "2027",
+    "All Time"
+  ],
   "examplesYear": "2026",
   "examples": true,
   "logo": "",
   "palette": {},
-  "version": 1
+  "version": 2
 }

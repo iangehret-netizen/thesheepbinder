@@ -179,7 +179,11 @@ def build_index(s, cfg, pal):
     s = s.replace('"gsc:cover:day"', 'window.TSB_CONFIG.storagePrefix + "cover:day"')
     s = rep(s, '  <script src="./firebase-vendor.js"></script>',
             '  <script src="./config.js"></script>\n  <script src="./examples.js"></script>\n  <script src="./firebase-vendor.js"></script>')
-    if re.search(r"(?i)gehret|\"gsc:", s): die("index.html still has Gehret text")
+    # Gehret v75-v77 phone-table blocks: own storage key per app, and extra gold shades onto palette colors
+    s = s.replace("'gsc-phonecols:'", "((window.TSB_CONFIG||{}).storagePrefix||'tsb:')+'phonecols:'")
+    for x, y in [("#B8963E", "#B8963F"), ("#9A7A2E", "#B8963F"), ("#F7EFDD", "#F1EFEA"), ("#FAF6EC", "#F1EFEA"), ("#FFFDF7", "#FAF8F3")]:
+        s = re.sub(re.escape(x), y, s, flags=re.I)
+    if re.search(r"(?i)gehret|\"gsc:|gsc-phonecols", s): die("index.html still has Gehret text")
     return recolor(s, pal)
 
 
